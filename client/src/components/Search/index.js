@@ -6,15 +6,11 @@ import './index.css'
 
 const Search = () => {
     const search = useContext(SearchContext)
-    const [, setSearchParam ] = useSearchParams()
-
-    const searchQuery = {
-        query: search.searchQuery
-    }
+    const [ , setSearchParam ] = useSearchParams()
 
     useEffect(() => {
-        setSearchParam(searchQuery, { replace: true })
-    }, [searchQuery.query])
+        setSearchParam({ query: search.searchQuery }, { replace: true })
+    }, [search.searchQuery, setSearchParam])
 
     return ( 
         <div className="search__container">
